@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FCE5EF">
+  <title>Felices 2 meses ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* PALETA: podés cambiar estos colores sin tocar el diseño */
+      --pink: #ed82ac;
+      --pink-dark: #d45d8d;
+      --pink-soft: #fce5ef;
+      --cream: #fff9fb;
+      --text: #a85c7b;
+      --text-light: #be839b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Quicksand", "Trebuchet MS", sans-serif;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--text);
+      background-color: #fbe1ec;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 214, 232, 0.9) 0%, transparent 50%),
+        radial-gradient(#ffffff 2px, transparent 2px),
+        radial-gradient(#f7bfd6 2px, #fbe1ec 2px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-position: 0 0, 0 0, 0 0, 22px 22px;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      position: relative;
+    }
+
+    main {
+      width: 100%;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+
+    /* Partículas flotantes de fondo */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -40px;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(216, 108, 150, 0.3);
+      animation: rise linear infinite;
+      opacity: 0;
+    }
+
+    /* Tarjeta principal estilo kawaii premium */
+    .welcome-card {
+      width: min(100%, 540px);
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255, 252, 253, 0.97) 0%, rgba(255, 243, 248, 0.95) 100%);
+      backdrop-filter: blur(12px);
+      border: 3px solid #ffffff;
+      border-radius: 36px;
+      box-shadow:
+        0 24px 60px rgba(196, 106, 144, 0.22),
+        0 6px 16px rgba(216, 108, 150, 0.1),
+        inset 0 0 0 2px rgba(246, 194, 216, 0.55);
+      padding: clamp(26px, 5vw, 42px) 28px 34px;
+      text-align: center;
+      position: relative;
+      isolation: isolate;
+      animation: appear 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Detalle de encaje/puntilla superior */
+    .card-lace {
+      position: absolute;
+      top: 10px;
+      left: 24px;
+      right: 24px;
+      height: 12px;
+      background-image: radial-gradient(circle at 10px 0, transparent 6px, #f9d5e5 7px, #f9d5e5 9px, transparent 10px);
+      background-size: 20px 12px;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .welcome-card::before,
+    .welcome-card::after {
+      content: "✿";
+      position: absolute;
+      color: #f2a7c4;
+      font-size: 26px;
+      opacity: 0.85;
+      z-index: 1;
+    }
+    .welcome-card::before { top: 24px; left: 24px; transform: rotate(-18deg); }
+    .welcome-card::after { right: 24px; bottom: 24px; transform: rotate(17deg); }
+
+    /* Etiqueta superior decorativa */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ffeaf3, #ffd8e8);
+      color: var(--pink-dark);
+      border: 1.5px solid #ffffff;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(216, 108, 150, 0.14);
+      margin-bottom: 14px;
+    }
+
+    /* Marco circular con halo doble */
+    .character-wrap {
+      width: min(100%, 300px);
+      height: 245px;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .character-wrap::before {
+      content: "";
+      position: absolute;
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffeef5 0%, #f7c6dc 65%, #f0aecb 100%);
+      border: 4px solid #ffffff;
+      box-shadow:
+        0 12px 28px rgba(212, 93, 141, 0.22),
+        inset 0 4px 12px rgba(255, 255, 255, 0.8);
+      z-index: 0;
+    }
+
+    .character-wrap::after {
+      content: "";
+      position: absolute;
+      width: 233px;
+      height: 233px;
+      border-radius: 50%;
+      border: 2px dashed #f0a8c6;
+      animation: spinSlow 28s linear infinite;
+      z-index: 0;
+    }
+
+    .character {
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      object-fit: contain;
+      padding: 15px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 6px 8px rgba(190, 113, 145, 0.18));
+      animation: float 3.8s ease-in-out infinite;
+    }
+
+    .deco {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      animation: float 4.2s ease-in-out infinite;
+    }
+    .deco.d1 { left: 4%; bottom: 26px; font-size: 26px; color: #e896b6; transform: rotate(-15deg); }
+    .deco.d2 { right: 4%; top: 22px; font-size: 24px; color: #e896b6; animation-delay: 0.9s; }
+    .deco.d3 { left: 12%; top: 18px; font-size: 18px; color: #f4a7c5; animation-delay: 0.4s; }
+    .deco.d4 { right: 10%; bottom: 32px; font-size: 18px; color: #f4a7c5; animation-delay: 1.4s; }
+
+    /* Título estilo burbuja rosa 3D */
+    h1 {
+      position: relative;
+      z-index: 2;
+      font-family: "Fredoka", "Trebuchet MS", sans-serif;
+      font-size: clamp(34px, 7.5vw, 46px);
+      line-height: 1.15;
+      margin: 8px 0 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #ffe6f3 0%, #ffb7dc 52%, #ff99cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1.6px #ffffff;
+      filter: drop-shadow(0 3px 0 #e67ab2) drop-shadow(0 6px 12px rgba(212, 93, 141, 0.25));
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px auto 14px;
+      color: #e99ab9;
+      font-size: 14px;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      width: 54px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, #f3b5ce, transparent);
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 2;
+      margin: 0 auto 28px;
+      max-width: 360px;
+      color: var(--text);
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Botón principal con brillo suave */
+    .start-button {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f59ec1 0%, #e978a6 100%);
+      color: white;
+      padding: 16px 46px;
+      min-width: 200px;
+      font-family: "Fredoka", "Quicksand", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow:
+        0 7px 0 #cf5d8d,
+        0 14px 26px rgba(212, 93, 141, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .start-button::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: rotate(25deg);
+      animation: shine 3.6s ease-in-out infinite;
+    }
+
+    .start-button:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow:
+        0 9px 0 #cf5d8d,
+        0 18px 30px rgba(212, 93, 141, 0.32);
+    }
+    .start-button:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #cf5d8d;
+    }
+    .start-button:focus-visible {
+      outline: 3px solid #c95f8c;
+      outline-offset: 5px;
+    }
+
+    .footer-note {
+      position: relative;
+      z-index: 2;
+      margin: 26px 0 0;
+      color: var(--text-light);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* Segunda pantalla */
+    .next-screen {
+      display: none;
+      width: min(100%, 540px);
+      margin: 0 auto;
+      text-align: center;
+      background: linear-gradient(180deg, #fffcfd 0%, #fff3f8 100%);
+      border: 3px solid #ffffff;
+      border-radius: 36px;
+      padding: 42px 28px;
+      box-shadow:
+        0 24px 60px rgba(196, 106, 144, 0.22),
+        inset 0 0 0 2px rgba(246, 194, 216, 0.55);
+      animation: appear 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .next-screen.visible { display: block; }
+    .next-screen h2 {
+      font-family: "Fredoka", sans-serif;
+      color: var(--pink-dark);
+      font-size: 28px;
+      margin: 12px 0 10px;
+    }
+    .next-screen p {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    /* Selector de personajes */
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0 26px;
+    }
+    .character-card {
+      appearance: none;
+      border: 2px solid #f6c6da;
+      border-radius: 22px;
+      padding: 12px 10px 14px;
+      background: linear-gradient(180deg, #fff 0%, #fff1f7 100%);
+      color: var(--pink-dark);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 7px 16px rgba(212, 93, 141, .12);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .character-card:hover, .character-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: #e978a6;
+      box-shadow: 0 12px 22px rgba(212, 93, 141, .2);
+      outline: none;
+    }
+    .character-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 15px;
+      background: radial-gradient(circle, #fff 0%, #ffe8f1 100%);
+      margin-bottom: 10px;
+    }
+    .character-card span { display: block; font-family: "Fredoka", sans-serif; font-size: 18px; }
+
+    /* Personajes bloqueados: se habilitan de a uno, en orden */
+    .character-card:disabled {
+      cursor: not-allowed;
+      opacity: .68;
+      filter: saturate(.55);
+      transform: none;
+      box-shadow: 0 5px 12px rgba(212, 93, 141, .08);
+      border-color: #ead5df;
+    }
+    .character-card:disabled:hover {
+      transform: none;
+      border-color: #ead5df;
+      box-shadow: 0 5px 12px rgba(212, 93, 141, .08);
+    }
+    .character-card.is-locked img {
+      filter: grayscale(.75) blur(1px);
+      opacity: .58;
+    }
+    .character-card.is-locked span {
+      /* Oculta por completo el nombre mientras el personaje siga bloqueado */
+      color: transparent;
+      text-shadow: 0 0 8px rgba(212, 93, 141, .98);
+      user-select: none;
+    }
+    .character-card.is-locked span::after {
+      content: "  🔒";
+      color: #a85c7b;
+      text-shadow: none;
+      font-size: 13px;
+      user-select: none;
+    }
+    .character-card.is-unlocked {
+      border-color: #e978a6;
+      opacity: 1;
+      filter: none;
+    }
+
+    .detail-screen {
+      display: none;
+      width: min(100%, 540px);
+      margin: 0 auto;
+      text-align: center;
+      background: linear-gradient(180deg, #fffcfd 0%, #fff3f8 100%);
+      border: 3px solid #fff;
+      border-radius: 36px;
+      padding: 34px 26px;
+      box-shadow: 0 24px 60px rgba(196, 106, 144, .22), inset 0 0 0 2px rgba(246, 194, 216, .55);
+      animation: appear .5s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .detail-screen.visible { display: block; }
+    .detail-screen h2 {
+      font-family: "Fredoka", sans-serif;
+      color: var(--pink-dark);
+      font-size: 30px;
+      margin: 12px 0;
+    }
+    .detail-image {
+      width: min(100%, 260px);
+      height: 230px;
+      object-fit: contain;
+      border-radius: 24px;
+      background: radial-gradient(circle, #fff 0%, #ffe8f1 100%);
+      padding: 12px;
+      margin: 12px auto;
+    }
+    .detail-screen p {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      margin: 8px auto 24px;
+      max-width: 390px;
+    }
+
+
+    /* Apartado especial de Hello Kitty: más amplio, delicado y decorado */
+    .detail-screen:has(#hellokittyGallery.visible) {
+      width: min(100%, 780px);
+      padding: 38px clamp(18px, 4vw, 42px) 34px;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(255, 220, 235, .72), transparent 28%),
+        radial-gradient(circle at 92% 88%, rgba(255, 225, 238, .78), transparent 30%),
+        linear-gradient(180deg, #fffdfd 0%, #fff1f7 100%);
+      border-color: #fff;
+      box-shadow: 0 26px 68px rgba(196, 106, 144, .24), inset 0 0 0 2px rgba(246, 194, 216, .62);
+    }
+    .detail-screen:has(#hellokittyGallery.visible) h2 {
+      color: #d45d8d;
+      font-size: clamp(29px, 5vw, 36px);
+      text-shadow: 0 2px 0 #fff, 0 5px 14px rgba(212, 93, 141, .14);
+    }
+    .detail-screen:has(#hellokittyGallery.visible) #detailDescription {
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+    .hellokitty-gallery {
+      display: none;
+      position: relative;
+      width: min(100%, 690px);
+      margin: 26px auto 30px;
+      padding: 18px clamp(4px, 2vw, 16px) 10px;
+      text-align: center;
+      isolation: isolate;
+    }
+    .hellokitty-gallery.visible { display: block; }
+    .hellokitty-gallery::before,
+    .hellokitty-gallery::after {
+      position: absolute;
+      z-index: -1;
+      color: #efa4c2;
+      pointer-events: none;
+      text-shadow: 0 3px 9px rgba(212, 93, 141, .12);
+    }
+    .hellokitty-gallery::before {
+      content: "✧  ♡  ✧";
+      top: -2px;
+      left: 2px;
+      font-size: clamp(18px, 3vw, 25px);
+      transform: rotate(-12deg);
+    }
+    .hellokitty-gallery::after {
+      content: "♡  ✦";
+      right: 0;
+      bottom: 4px;
+      font-size: clamp(20px, 3vw, 28px);
+      transform: rotate(12deg);
+    }
+    .hellokitty-gallery-title {
+      display: table;
+      margin: 0 auto 18px !important;
+      padding: 8px 22px;
+      color: #cf5f8e;
+      font: 700 clamp(19px, 3.5vw, 23px) "Fredoka", sans-serif !important;
+      text-align: center;
+      background: linear-gradient(135deg, #fffafd, #ffe8f1);
+      border: 1.5px solid #fff;
+      border-radius: 999px;
+      box-shadow: 0 5px 14px rgba(212, 93, 141, .12), inset 0 0 0 1px #f8cddd;
+    }
+    .hellokitty-photo {
+      position: relative;
+      min-width: 0;
+      margin: 0;
+      padding: clamp(9px, 1.8vw, 16px);
+      border: 3px solid #fff;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #fff 0%, #fff3f8 55%, #ffe4ef 100%);
+      box-shadow: 0 14px 32px rgba(194, 99, 139, .18), 0 0 0 2px #f5c3d7, inset 0 0 0 1px rgba(255,255,255,.9);
+    }
+    .hellokitty-photo::before,
+    .hellokitty-photo::after {
+      position: absolute;
+      z-index: 2;
+      color: #e88db2;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(180, 89, 129, .16));
+    }
+    .hellokitty-photo::before {
+      content: "✿";
+      top: -19px;
+      left: -17px;
+      font-size: clamp(27px, 4vw, 38px);
+      transform: rotate(-18deg);
+    }
+    .hellokitty-photo::after {
+      content: "✧";
+      right: -15px;
+      bottom: 48px;
+      font-size: clamp(28px, 4vw, 38px);
+      transform: rotate(12deg);
+    }
+    .hellokitty-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      border-radius: 17px;
+      background: #fff8fb;
+      box-shadow: 0 3px 12px rgba(170, 92, 128, .10);
+    }
+    .hellokitty-photo figcaption {
+      display: block;
+      width: fit-content;
+      max-width: 95%;
+      margin: 14px auto 2px;
+      padding: 10px 18px;
+      color: #ad587d;
+      font-size: clamp(12px, 2vw, 14px);
+      font-weight: 700;
+      line-height: 1.55;
+      text-align: center;
+      background: rgba(255,255,255,.82);
+      border: 1px solid #f7d2e1;
+      border-radius: 16px;
+    }
+    .hellokitty-memories {
+      margin: 30px auto 8px;
+      padding: 20px 16px 16px;
+      border: 1.5px solid #f6c8da;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(255,239,246,.96));
+      box-shadow: 0 10px 25px rgba(194, 99, 139, .12), inset 0 0 0 4px rgba(255,255,255,.7);
+    }
+    .hellokitty-memories-title {
+      margin: 0 auto 17px !important;
+      color: #cf5f8e;
+      font: 700 clamp(18px, 3vw, 22px) "Fredoka", sans-serif !important;
+      text-align: center;
+    }
+    .hellokitty-memory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hellokitty-memory-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 0;
+      min-height: 132px;
+      padding: 34px 13px 13px;
+      border: 1.5px solid #f5c5d8;
+      border-radius: 17px;
+      color: #9f5878;
+      background: linear-gradient(155deg, #fff 0%, #fff4f8 100%);
+      box-shadow: 0 5px 13px rgba(194, 99, 139, .09);
+      font: 600 13px/1.5 "Quicksand", sans-serif;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .hellokitty-memory-card:not(:disabled):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 18px rgba(194, 99, 139, .16);
+    }
+    .hellokitty-memory-card:disabled {
+      cursor: not-allowed;
+      opacity: .72;
+      background: linear-gradient(155deg, #fff8fb 0%, #fbeaf1 100%);
+    }
+    .hellokitty-memory-card.is-revealed {
+      border-color: #e99aba;
+      background: linear-gradient(155deg, #fff 0%, #ffeaf3 100%);
+      opacity: 1;
+      cursor: default;
+    }
+    .hellokitty-memory-text { display: block; }
+    .hellokitty-memory-hint { color: #d18aa8; font-size: 11px; font-weight: 700; }
+    .hellokitty-memory-card.is-locked .hellokitty-memory-text { filter: blur(4px); user-select: none; }
+    .hellokitty-memory-card.is-locked .hellokitty-memory-hint { color: #c68ba4; }
+    .hellokitty-memory-number {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      color: white;
+      background: #e995b7;
+      font: 700 12px "Quicksand", sans-serif;
+      box-shadow: 0 2px 5px rgba(194, 99, 139, .18);
+    }
+    .hellokitty-memory-card::after {
+      content: "♡";
+      position: absolute;
+      top: 9px;
+      right: 11px;
+      color: #e9a1bd;
+      font-size: 15px;
+      pointer-events: none;
+    }
+    .hellokitty-memory-card textarea {
+      display: block;
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+      border: 0;
+      outline: 0;
+      padding: 5px;
+      color: #9f5878;
+      background: transparent;
+      font: 600 13px/1.5 "Quicksand", sans-serif;
+      text-align: center;
+    }
+    .hellokitty-memory-card textarea::placeholder { color: #d6a0b7; opacity: 1; }
+    @media (max-width: 560px) {
+      .hellokitty-memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hellokitty-memory-card { min-height: 120px; }
+    }
+    @media (max-width: 480px) {
+      .detail-screen:has(#hellokittyGallery.visible) { padding: 28px 14px; }
+      .hellokitty-gallery { margin: 20px auto 24px; padding: 17px 5px 8px; }
+      .hellokitty-photo { padding: 8px; border-radius: 21px; }
+      .hellokitty-photo img { border-radius: 14px; }
+      .hellokitty-photo::before { top: -15px; left: -9px; }
+      .hellokitty-photo::after { right: -9px; }
+      .hellokitty-memories { padding: 17px 10px 12px; }
+      .hellokitty-memory-grid { gap: 9px; }
+    }
+
+    .back-button {
+      border: 2px solid #f2b4cd;
+      color: var(--pink-dark);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 11px 26px;
+      cursor: pointer;
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(212, 93, 141, 0.12);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .back-button:hover {
+      background: #fff5f9;
+      transform: translateY(-1px);
+    }
+
+
+    /* Apartado especial de Pompompurin: crema, amarillo manteca y marrón */
+    .detail-screen:has(#pompomGift.visible) {
+      width: min(100%, 680px);
+      background: linear-gradient(180deg, #fffdf2 0%, #fff5d7 100%);
+      border-color: #fff8dc;
+      box-shadow: 0 24px 60px rgba(153, 119, 48, .18), inset 0 0 0 2px rgba(239, 215, 145, .65);
+    }
+    .detail-screen:has(#pompomGift.visible) h2 { color: #9a7136; }
+    .detail-screen:has(#pompomGift.visible) .detail-image {
+      background: radial-gradient(circle, #fffef5 0%, #fff0b8 100%);
+    }
+    .pompom-gift {
+      display: none;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      margin: 22px auto 24px;
+      text-align: center;
+      width: min(100%, 540px);
+    }
+    .pompom-gift.visible { display: grid; }
+    .gift-panel {
+      min-width: 0;
+      padding: 20px;
+      border: 2px solid #ead18e;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fffdf2, #fff4cf);
+      box-shadow: 0 7px 18px rgba(153, 119, 48, .11);
+    }
+    .gift-panel h3 {
+      margin: 0 0 10px;
+      text-align: center;
+      color: #8d6734;
+      font-family: "Fredoka", sans-serif;
+      font-size: 21px;
+    }
+    .music-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 20px 18px;
+      background: linear-gradient(145deg, #fffdf3 0%, #fff0b9 100%);
+    }
+    .music-icon {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #f4d77f;
+      color: #8d6734;
+      font: 700 30px "Fredoka", sans-serif;
+      box-shadow: 0 4px 12px rgba(153, 119, 48, .16);
+    }
+    .music-caption {
+      margin: 0 auto 15px !important;
+      color: #9a7a47;
+      font-size: 13px !important;
+      line-height: 1.4 !important;
+    }
+    /* Reproductor personalizado: todos los estilos quedan dentro del apartado de Pompompurin */
+    #pompomAudio { display: none; }
+    .pretty-player {
+      position: relative;
+      max-width: 390px;
+      margin: 18px auto 4px;
+      padding: 20px 22px 17px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 12% 5%, rgba(255,255,255,.95), transparent 34%),
+        linear-gradient(155deg, #fffdf5 0%, #fff4ce 52%, #f8e4a9 100%);
+      box-shadow: 0 12px 25px rgba(143, 107, 42, .15), inset 0 0 0 1px rgba(224, 193, 111, .32);
+    }
+    .pretty-player::before,
+    .pretty-player::after {
+      content: "✧";
+      position: absolute;
+      color: rgba(177, 137, 61, .45);
+      font-size: 23px;
+      pointer-events: none;
+    }
+    .pretty-player::before { top: 52px; left: 17px; }
+    .pretty-player::after { right: 19px; top: 91px; font-size: 17px; }
+    .player-topline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #a17b3d;
+    }
+    .player-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .player-sparkle { font-size: 15px; }
+    .player-disc {
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 112px;
+      margin: 13px auto 12px;
+      border: 5px solid rgba(255,255,255,.92);
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle, #d6b56d 0 2px, #c49a4d 3px 4px, #d9bb79 5px 7px);
+      box-shadow: 0 7px 17px rgba(128, 94, 37, .22), 0 0 0 5px rgba(238, 216, 158, .48);
+      animation: pompomSpin 7s linear infinite;
+      animation-play-state: paused;
+    }
+    .pretty-player.is-playing .player-disc { animation-play-state: running; }
+    .disc-center {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border: 3px solid #fff8e3;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff8dc, #edcf83);
+      color: #8d6734;
+      font: 700 24px "Fredoka", sans-serif;
+      box-shadow: 0 2px 7px rgba(104, 76, 29, .2);
+    }
+    .player-track-title {
+      margin: 0 !important;
+      color: #80602f;
+      font: 700 20px "Fredoka", sans-serif !important;
+      line-height: 1.25 !important;
+    }
+    .player-track-subtitle {
+      margin: 4px 0 16px !important;
+      color: #a18454;
+      font-size: 11px !important;
+      line-height: 1.4 !important;
+      letter-spacing: .3px;
+    }
+    .player-progress-wrap { width: 100%; }
+    .player-progress {
+      display: block;
+      width: 100%;
+      height: 6px;
+      margin: 0;
+      border-radius: 99px;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #b88a3d 0%, #b88a3d var(--progress, 0%), #ead9aa var(--progress, 0%), #ead9aa 100%);
+    }
+    .player-progress::-webkit-slider-thumb {
+      width: 13px; height: 13px; border: 2px solid #fff;
+      border-radius: 50%; appearance: none; -webkit-appearance: none;
+      background: #a77b35; box-shadow: 0 1px 5px rgba(105, 76, 28, .25);
+    }
+    .player-progress::-moz-range-thumb {
+      width: 10px; height: 10px; border: 2px solid #fff;
+      border-radius: 50%; background: #a77b35;
+      box-shadow: 0 1px 5px rgba(105, 76, 28, .25);
+    }
+    .player-times {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 7px;
+      color: #9b8155;
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .player-volume {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: min(100%, 215px);
+      margin: 14px auto 2px;
+      color: #a17b3d;
+    }
+    .volume-icon { font-size: 13px; line-height: 1; }
+    .volume-slider {
+      flex: 1;
+      min-width: 0;
+      height: 5px;
+      margin: 0;
+      border-radius: 99px;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #b88a3d 0%, #b88a3d 80%, #ead9aa 80%, #ead9aa 100%);
+    }
+    .volume-slider::-webkit-slider-thumb {
+      width: 12px; height: 12px; border: 2px solid #fff;
+      border-radius: 50%; appearance: none; -webkit-appearance: none;
+      background: #a77b35; box-shadow: 0 1px 5px rgba(105, 76, 28, .25);
+    }
+    .volume-slider::-moz-range-thumb {
+      width: 9px; height: 9px; border: 2px solid #fff;
+      border-radius: 50%; background: #a77b35;
+      box-shadow: 0 1px 5px rgba(105, 76, 28, .25);
+    }
+    .volume-slider:focus-visible { outline: 2px solid #a77b35; outline-offset: 4px; }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 13px 0 8px;
+    }
+    .player-play {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border: 3px solid rgba(255,255,255,.95);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #d8b66b, #ad813b);
+      color: white;
+      font-size: 19px;
+      padding-left: 3px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #987033, 0 9px 17px rgba(131, 94, 33, .2);
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    }
+    .player-play:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .player-play:active { transform: translateY(3px); box-shadow: 0 2px 0 #987033; }
+    .player-play:focus-visible { outline: 3px solid #a77b35; outline-offset: 4px; }
+    .player-note { color: #bd9a58; font-size: 19px; }
+    .player-equalizer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      height: 17px;
+      opacity: .65;
+    }
+    .player-equalizer i {
+      display: block;
+      width: 3px;
+      height: 4px;
+      border-radius: 4px;
+      background: #b88a3d;
+    }
+    .pretty-player.is-playing .player-equalizer i { animation: pompomWave .7s ease-in-out infinite alternate; }
+    .player-equalizer i:nth-child(2n) { animation-delay: .18s !important; }
+    .player-equalizer i:nth-child(3n) { animation-delay: .34s !important; }
+    @keyframes pompomSpin { to { transform: rotate(360deg); } }
+    @keyframes pompomWave { from { height: 4px; } to { height: 15px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .player-disc, .player-equalizer i { animation: none !important; }
+    }
+    .music-hint {
+      margin: 10px 0 0 !important;
+      color: #a18454;
+      font-size: 12px !important;
+    }
+    .parchment {
+      min-height: 100%;
+      padding: 22px 20px;
+      border: 2px solid #e4c77d;
+      border-radius: 12px 24px 12px 24px;
+      background:
+        radial-gradient(ellipse at top left, rgba(255,255,255,.72), transparent 55%),
+        repeating-linear-gradient(0deg, transparent 0 30px, rgba(151,113,53,.12) 31px 32px),
+        linear-gradient(135deg, #fff8df, #f8e8b8 58%, #fff3d0);
+      box-shadow: inset 0 0 20px rgba(132, 99, 42, .10), 0 6px 16px rgba(120, 91, 39, .10);
+    }
+    .parchment h3 { color: #8d6734; margin-bottom: 14px; }
+    .parchment-text {
+      display: block;
+      width: 100%;
+      color: #76582f;
+      font: 600 15px/1.85 "Quicksand", sans-serif;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .save-note {
+      margin: 8px 0 0 !important;
+      text-align: center;
+      color: #987b4d;
+      font-size: 11px !important;
+    }
+    .detail-screen:has(#pompomGift.visible) .back-button {
+      border-color: #e4c77d;
+      color: #8d6734;
+    }
+    @media(max-width:560px) {
+      .pompom-gift { grid-template-columns: 1fr; }
+      .parchment-text { font-size: 14px; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes shine {
+      0%, 65% { left: -60%; }
+      100% { left: 140%; }
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-110vh) scale(1.15) rotate(25deg); opacity: 0; }
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      .welcome-card { border-radius: 28px; padding: 24px 18px 26px; }
+      .character-wrap { height: 215px; }
+      .character-wrap::before { width: 180px; height: 180px; }
+      .character-wrap::after { width: 196px; height: 196px; }
+      .character { width: 180px; height: 180px; padding: 12px; }
+      .subtitle { font-size: 15.5px; }
+      .next-screen, .detail-screen { padding: 30px 17px; border-radius: 28px; }
+      .character-grid { gap: 11px; }
+      .character-card { padding: 9px 8px 12px; }
+      .character-card span { font-size: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    
+/* Cursor rosa de la referencia y carita de Hello Kitty para elementos seleccionables */
+html, body, body * {
+  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAYCAYAAADzoH0MAAACfElEQVR42pWUwW4cRRRFz62udjsDdmbsyCyMBTJSZFt8QMQnsMguv8AfZIeE+AIW+YzssmMfiRVbZoLE0kQoSLE8nrHdXVWXRc+MBxyDaalUT61+951+t17J3/7kXNK0uqw+0Q9fXRpLyNzzCQAYEcvIz19v8exlMNa9BXJK2Ayoqzc5esLosBHyfUV6Aizq6mOChjxq/xdJwKAglc+S9UXVUGmcK485uR9JWAaqJaIDdbVF1Ij6fiSxzwaGAVWo20xWqhomjHPl8+rk8LHQ/C53VgSoX6ol10sS/pNkJVCAImgfim4naHbU+eqkamj7nvx+R0/CrZ9akHiNxJHR8A6SuAwSpd/dC3TbYEvtUWt1oRlNNM6Vz/84OXy8v9aTcFd3vSSJUlmSVLdJVgIZ6IC02DtMJ3MxNBe76PT42u++pBl0jHMsE558uiHkeLv0Wi8A5f6dep6Awhao4rIb+vnrGJc5aeFETr1C3hBKsPdzQQmqK8ASzgTCIM38G5XXCLyolBeVqz5erpDAtpPyxSKjunHB4JmRYDgpYJjt941st4Bsb6SonPJFq+vjy2k73WUHNtMaQXLP3hkMIUkWlL/75LN6/n7/xdP5zTkQqMDDN0E3/sHgNFMivD0xxmz/2Sc8uHpQe2UyjsbGcurSTNBjyBL6CFn+xwSVzc6LI42QQ6w3ReA6Zh2dNfVBbKYHrdpjB67qupFaO7SQG0ibHxrnkqdYF6Tw/tH3Ty4BTr97lfZSc1ZKLiFrwL/eB23ejwDbP16vhuSXl9d8riPm8+29XzfGkbgViqHA7uz27H3gMPaD4m9eDdLO6G1U2O6NKudxNj3Qi6/Pl9/8Bc/jX7esGovAAAAAAElFTkSuQmCC") 1 1, auto !important;
+}
+a, button, [role="button"], input, select, summary, label,
+.character-card, .back-button, .music-player button {
+  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAVCAYAAABc6S4mAAAFGUlEQVR42o2US4hlVxWGv7X3Oeeee+vee6q6nukqq/qR7jId0rYEUTNoMdIqMYHgoAchQ2cKIQ59YHdwZghGB+pAUMhAQoMgSQTtkATRmKDSmPQD+5mq6i6quqqr7uuce+/Zey8HtwwZxWxYm8UarH/969//Fn35ZSunT3v3g/Ov2ErtGwj4Yf+V6LlHn+ATHvf98+/bNH2wvDcIQXvEk7EJg8q/4x8/+hnRX/0jdmu7L5ko+boWZV20b9QNW+qa1+WgQbMmrPVgcxsqMRiBThdEII4gBKhFx4rqSppOLhKPH4ZBB3e7XbDVvSwA5bO/vxJl9y27Y7UgSzVjVwq4moMbQBSDOBADSbw3c4DSw61NqAPTc7SO/5FLzcBf+g8wzgzf2prE/O02UfnD18/Q6WZhpqo8PC8cauKW+srCtrLaZpBCSIHxbDSxCLY3JFnbgSOfgmGfbuHMB80TpIsN/K0WF1v3KJc+jfx9LURRrfkjBPzxfchcBh5ktiY6OyblckE/ESKrSJoCBgf41bukK2voVx6CGzvkf30bwiNMx4ucit9ju96GsRhTq5nI9VqO1FmZT4WaBecQB4HAoFEh6sJYDMYHxHsG1lI6D3kXzl+C7T71Tc/+CeXC6gW8Br568guEi3dAHZGIRKiAC4ACoAIGoQGMLlAEtUIcAvHBOTS28OwvIcsY+/Ln8LfaHLm5C4dnCIWHlgftESFAT6CdQyhB7Me/SSPgPcxOwK+/C8bAhQ1YqFLZ34DXL8H7N+CBI9BSIrQDpMhGl7w1gPE6Ne9Rkf8P1KyN8l4O/1pHPujBVh8enEWSKqqKEeMRQGxCYiMSABHkk8SeLnJiAalUkaJAPjuPO/UQvWmBsToRuYEU+uN1okpCpDrat470kI9jIgIKOtuEE0vIfRkyP04828TuFNiJKhGqSAJhskGoWAgeMQYj5sM+IYSPdFXgI6DGYAHmJ9D5CQJKd3uH7p11GpU+EWmEWmWzfZu0PcdsrY7TknarTVEUTE1NkSTJHhMZOVr33AwE79nY2MDaiCzLiKxhs7XNf+7d4rg1GG3XGNrAn9/4A2+/8xbDYUmr1eLcuXOcPXOGmzdvEkIYAagDn4P2R1xUyfOcXzz/PC/99jfcubuJtZZ99QYHjiyzUG8SGdOhUtZ4/LHThMWMyFqMGFSVbreLqiKyp0X7Muy+CY0ZmHoSwuhv6hmDyXP8YADWcrfdZu3KVRa6TaT83p/KqFK1v6tcFHNshlNfPMlY1mB1ZZU8zzl8//2klRgxEbz3Alz/CRx4Eo7+DKqGEODatWvUxsaYnZnGGsvq+hrb717mxDuOKMrSiG6Lh2cWlKVDYtI6uIRDBw8gxu6tIoAqzH8NsiWoL0Fs9zQWji4vI+UQX0bsuAFxAUfbmdrOHW/PPPIEPpjPT00djov+blh3LUknxrGVmLLo42xEJGbkldoMkh1DqvsRA8JeXYRhnpOrMtztkPxzRSeuDYXFOWPkuW+eVan/PKy1dodv3TD+3asqeU63X1L4IYU6+jiGKgy8Y6BDBsBAhIE6BuoZqqdwAbpd6lfWdfxSS4LLyzAZnxN98bWKPPPYQM+++QIDnmYi3ueOz5h8qio0Daig4sE0AAeJh2oVnEKn86EtZKsgvd3W5Pqu0vXdMJe8ar/9pacE4H8g5dk3fmpJntGdu04msog6QBPRDtRTSCoQchAPvgad9p6jQXNBt3reTNctmXlVvnPycX3xtcp/ASqBVt+Zakp/AAAAAElFTkSuQmCC") 12 12, pointer !important;
+}
+input[type="range"] {
+  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAVCAYAAABc6S4mAAAFGUlEQVR42o2US4hlVxWGv7X3Oeeee+vee6q6nukqq/qR7jId0rYEUTNoMdIqMYHgoAchQ2cKIQ59YHdwZghGB+pAUMhAQoMgSQTtkATRmKDSmPQD+5mq6i6quqqr7uuce+/Zey8HtwwZxWxYm8UarH/969//Fn35ZSunT3v3g/Ov2ErtGwj4Yf+V6LlHn+ATHvf98+/bNH2wvDcIQXvEk7EJg8q/4x8/+hnRX/0jdmu7L5ko+boWZV20b9QNW+qa1+WgQbMmrPVgcxsqMRiBThdEII4gBKhFx4rqSppOLhKPH4ZBB3e7XbDVvSwA5bO/vxJl9y27Y7UgSzVjVwq4moMbQBSDOBADSbw3c4DSw61NqAPTc7SO/5FLzcBf+g8wzgzf2prE/O02UfnD18/Q6WZhpqo8PC8cauKW+srCtrLaZpBCSIHxbDSxCLY3JFnbgSOfgmGfbuHMB80TpIsN/K0WF1v3KJc+jfx9LURRrfkjBPzxfchcBh5ktiY6OyblckE/ESKrSJoCBgf41bukK2voVx6CGzvkf30bwiNMx4ucit9ju96GsRhTq5nI9VqO1FmZT4WaBecQB4HAoFEh6sJYDMYHxHsG1lI6D3kXzl+C7T71Tc/+CeXC6gW8Br568guEi3dAHZGIRKiAC4ACoAIGoQGMLlAEtUIcAvHBOTS28OwvIcsY+/Ln8LfaHLm5C4dnCIWHlgftESFAT6CdQyhB7Me/SSPgPcxOwK+/C8bAhQ1YqFLZ34DXL8H7N+CBI9BSIrQDpMhGl7w1gPE6Ne9Rkf8P1KyN8l4O/1pHPujBVh8enEWSKqqKEeMRQGxCYiMSABHkk8SeLnJiAalUkaJAPjuPO/UQvWmBsToRuYEU+uN1okpCpDrat470kI9jIgIKOtuEE0vIfRkyP04828TuFNiJKhGqSAJhskGoWAgeMQYj5sM+IYSPdFXgI6DGYAHmJ9D5CQJKd3uH7p11GpU+EWmEWmWzfZu0PcdsrY7TknarTVEUTE1NkSTJHhMZOVr33AwE79nY2MDaiCzLiKxhs7XNf+7d4rg1GG3XGNrAn9/4A2+/8xbDYUmr1eLcuXOcPXOGmzdvEkIYAagDn4P2R1xUyfOcXzz/PC/99jfcubuJtZZ99QYHjiyzUG8SGdOhUtZ4/LHThMWMyFqMGFSVbreLqiKyp0X7Muy+CY0ZmHoSwuhv6hmDyXP8YADWcrfdZu3KVRa6TaT83p/KqFK1v6tcFHNshlNfPMlY1mB1ZZU8zzl8//2klRgxEbz3Alz/CRx4Eo7+DKqGEODatWvUxsaYnZnGGsvq+hrb717mxDuOKMrSiG6Lh2cWlKVDYtI6uIRDBw8gxu6tIoAqzH8NsiWoL0Fs9zQWji4vI+UQX0bsuAFxAUfbmdrOHW/PPPIEPpjPT00djov+blh3LUknxrGVmLLo42xEJGbkldoMkh1DqvsRA8JeXYRhnpOrMtztkPxzRSeuDYXFOWPkuW+eVan/PKy1dodv3TD+3asqeU63X1L4IYU6+jiGKgy8Y6BDBsBAhIE6BuoZqqdwAbpd6lfWdfxSS4LLyzAZnxN98bWKPPPYQM+++QIDnmYi3ueOz5h8qio0Daig4sE0AAeJh2oVnEKn86EtZKsgvd3W5Pqu0vXdMJe8ar/9pacE4H8g5dk3fmpJntGdu04msog6QBPRDtRTSCoQchAPvgad9p6jQXNBt3reTNctmXlVvnPycX3xtcp/ASqBVt+Zakp/AAAAAElFTkSuQmCC") 12 12, ew-resize !important;
+}
+
+
+    /* Selector renovado: los cuatro personajes en una sola fila */
+    .next-screen {
+      width: min(100%, 900px);
+      padding: 42px clamp(18px, 4vw, 42px) 34px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255, 211, 229, .55), transparent 25%),
+        radial-gradient(circle at 92% 88%, rgba(255, 221, 235, .7), transparent 28%),
+        linear-gradient(145deg, #fffefe 0%, #fff2f7 55%, #fffafd 100%);
+    }
+    .next-screen::before, .next-screen::after {
+      content: "✧  ♡  ✿";
+      position: absolute;
+      color: #e9a1bd;
+      opacity: .72;
+      font-size: 23px;
+      letter-spacing: 9px;
+      pointer-events: none;
+    }
+    .next-screen::before { top: 15px; left: 22px; }
+    .next-screen::after { bottom: 14px; right: 22px; }
+    .next-screen h2 {
+      font-size: clamp(27px, 4vw, 34px);
+      text-shadow: 0 2px 0 #fff;
+    }
+    .next-screen p { color: #a96b86; }
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 2vw, 18px);
+      margin: 28px 0 30px;
+    }
+    .character-card {
+      min-width: 0;
+      padding: 13px 11px 16px;
+      border: 1.5px solid #f3c2d5;
+      border-radius: 25px;
+      background: linear-gradient(155deg, rgba(255,255,255,.98), rgba(255,237,245,.95));
+      box-shadow: 0 9px 20px rgba(212, 93, 141, .12), inset 0 0 0 3px rgba(255,255,255,.75);
+      position: relative;
+      overflow: hidden;
+    }
+    .character-card::after {
+      content: "♡";
+      position: absolute;
+      top: 9px;
+      right: 12px;
+      color: #e99ab8;
+      font-size: 17px;
+      pointer-events: none;
+    }
+    .character-card:hover, .character-card:focus-visible {
+      transform: translateY(-6px) scale(1.025);
+      border-color: #e88caf;
+      box-shadow: 0 15px 26px rgba(212, 93, 141, .2), inset 0 0 0 3px #fff;
+    }
+    .character-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 7px;
+      border-radius: 19px;
+      background: radial-gradient(circle at 50% 42%, #fff 0%, #fff5f9 65%, #ffe4ef 100%);
+      margin-bottom: 12px;
+      filter: drop-shadow(0 4px 5px rgba(184, 105, 139, .12));
+    }
+    .character-card span {
+      font-size: clamp(14px, 1.8vw, 18px);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .next-screen .back-button { margin-top: 2px; }
+    @media (max-width: 560px) {
+      .next-screen { padding: 34px 13px 28px; }
+      .character-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 8px 3px 16px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .character-card {
+        flex: 0 0 42%;
+        max-width: 190px;
+        padding: 10px 9px 13px;
+        scroll-snap-align: center;
+      }
+      .character-card img { margin-bottom: 9px; }
+      .character-card span { font-size: 15px; }
+    }
+    @media (max-width: 360px) {
+      .character-card { flex-basis: 48%; }
+    }
+
+    /* Colores propios para cada personaje del selector */
+    .character-card[data-character="pompompurin"] {
+      border-color: #e8cc83;
+      background: linear-gradient(150deg, #fffdf2 0%, #fff2c9 100%);
+      box-shadow: 0 9px 20px rgba(181, 145, 65, .14), inset 0 0 0 3px rgba(255,255,255,.78);
+    }
+    .character-card[data-character="pompompurin"]::after,
+    .character-card[data-character="pompompurin"] span { color: #a77b28; }
+    .character-card[data-character="pompompurin"] img {
+      background: radial-gradient(circle at 50% 42%, #fff 0%, #fffbea 65%, #f8e6a9 100%);
+    }
+    .character-card[data-character="cinnamoroll"] {
+      border-color: #a9d9ef;
+      background: linear-gradient(150deg, #f8fdff 0%, #e3f5ff 100%);
+      box-shadow: 0 9px 20px rgba(92, 164, 199, .14), inset 0 0 0 3px rgba(255,255,255,.78);
+    }
+    .character-card[data-character="cinnamoroll"]::after,
+    .character-card[data-character="cinnamoroll"] span { color: #5598bc; }
+    .character-card[data-character="cinnamoroll"] img {
+      background: radial-gradient(circle at 50% 42%, #fff 0%, #f2fbff 65%, #d8efff 100%);
+    }
+    .character-card[data-character="hellokitty"] {
+      border-color: #f0aec9;
+      background: linear-gradient(150deg, #fffafd 0%, #ffe5ef 100%);
+      box-shadow: 0 9px 20px rgba(212, 93, 141, .15), inset 0 0 0 3px rgba(255,255,255,.78);
+    }
+    .character-card[data-character="hellokitty"]::after,
+    .character-card[data-character="hellokitty"] span { color: #d45f91; }
+    .character-card[data-character="hellokitty"] img {
+      background: radial-gradient(circle at 50% 42%, #fff 0%, #fff4f8 65%, #ffd9e8 100%);
+    }
+    .character-card[data-character="mymelody"] {
+      border-color: #f2b6cc;
+      background: linear-gradient(150deg, #fffafd 0%, #ffe8f0 100%);
+      box-shadow: 0 9px 20px rgba(218, 139, 166, .16), inset 0 0 0 3px rgba(255,255,255,.8);
+    }
+    .character-card[data-character="mymelody"]::after,
+    .character-card[data-character="mymelody"] span { color: #d47799; }
+    .character-card[data-character="mymelody"] img {
+      background: radial-gradient(circle at 50% 42%, #fff 0%, #fff5f8 65%, #f8dce7 100%);
+    }
+    .character-card[data-character="pompompurin"]:hover,
+    .character-card[data-character="pompompurin"]:focus-visible { border-color: #d4ad4e; }
+    .character-card[data-character="cinnamoroll"]:hover,
+    .character-card[data-character="cinnamoroll"]:focus-visible { border-color: #78bfdf; }
+    .character-card[data-character="hellokitty"]:hover,
+    .character-card[data-character="hellokitty"]:focus-visible { border-color: #e88caf; }
+    .character-card[data-character="mymelody"]:hover,
+    .character-card[data-character="mymelody"]:focus-visible { border-color: #a88acb; }
+
+
+
+    /* Cinnamoroll: un cielo de estrellitas con apodos */
+    .detail-screen:has(#cinnamorollStars.visible) {
+      width: min(100%, 760px);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,.95), transparent 25%),
+        radial-gradient(circle at 88% 78%, rgba(190,226,255,.65), transparent 30%),
+        linear-gradient(180deg, #f8fdff 0%, #eaf7ff 55%, #f5fbff 100%);
+      border-color: #fff;
+      box-shadow: 0 24px 60px rgba(105,164,207,.22), inset 0 0 0 2px rgba(190,225,247,.7);
+    }
+    .detail-screen:has(#cinnamorollStars.visible) h2 { color: #6aa6d2; text-shadow: 0 2px #fff; }
+    .detail-screen:has(#cinnamorollStars.visible) .detail-image {
+      background: radial-gradient(circle, #fff 0%, #e5f5ff 100%);
+    }
+    .cinnamoroll-stars {
+      display: none;
+      width: min(100%, 620px);
+      margin: 22px auto 28px;
+      padding: 24px 18px 26px;
+      border: 1px solid rgba(164,207,236,.8);
+      border-radius: 30px;
+      background: rgba(255,255,255,.62);
+      box-shadow: 0 12px 30px rgba(111,166,204,.12), inset 0 0 22px rgba(255,255,255,.8);
+      position: relative;
+      overflow: hidden;
+    }
+    .cinnamoroll-stars.visible { display: block; }
+    .cinnamoroll-stars h3 {
+      margin: 0 0 7px;
+      color: #609bc8;
+      font: 700 clamp(22px, 4vw, 28px) "Fredoka", sans-serif;
+    }
+    .cinnamoroll-stars .stars-instruction { color: #729bb8; margin: 0 auto 20px; font-size: 14px; }
+    .cinnamoroll-star-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+      max-width: 470px;
+      margin: 0 auto 20px;
+    }
+    .cinnamoroll-star {
+      min-height: 82px;
+      border: 1px solid #c8e5f8;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fff 0%, #eaf7ff 100%);
+      color: #82bce3;
+      font-size: clamp(32px, 6vw, 43px);
+      cursor: pointer;
+      box-shadow: 0 5px 13px rgba(113,171,211,.13);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      animation: cinnaTwinkle 2.8s ease-in-out infinite;
+    }
+    .cinnamoroll-star:nth-child(2n) { animation-delay: .7s; }
+    .cinnamoroll-star:nth-child(3n) { animation-delay: 1.3s; }
+    .cinnamoroll-star:hover, .cinnamoroll-star:focus-visible, .cinnamoroll-star.is-active {
+      transform: translateY(-5px) rotate(-7deg) scale(1.05);
+      background: linear-gradient(145deg, #fff 0%, #d9efff 100%);
+      box-shadow: 0 9px 20px rgba(104,166,211,.25);
+      outline: 2px solid #a9d7f4;
+      outline-offset: 2px;
+    }
+    .cinnamoroll-reveal {
+      min-height: 66px;
+      display: grid;
+      place-items: center;
+      padding: 15px 18px;
+      border-radius: 22px;
+      border: 1px dashed #a9d2ed;
+      background: #fff;
+      color: #5e94bd;
+      font: 700 19px "Fredoka", sans-serif;
+      box-shadow: 0 5px 14px rgba(111,166,204,.1);
+    }
+    .cinnamoroll-reveal small { display: block; margin-top: 3px; color: #a0bfd5; font: 600 12px "Quicksand", sans-serif; }
+    @keyframes cinnaTwinkle { 0%,100% { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); } 50% { filter: drop-shadow(0 0 8px rgba(139,198,237,.55)); } }
+    @media (max-width: 480px) {
+      .cinnamoroll-star-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .cinnamoroll-star { min-height: 66px; border-radius: 17px; }
+      .cinnamoroll-stars { padding: 21px 12px; }
+    }
+
+
+    /* Cinnamoroll: nube pastel y tarjetas que se desbloquean en orden */
+    .detail-screen:has(#cinnamorollStars.visible) {
+      width: min(100%, 820px);
+      background: radial-gradient(ellipse at 50% 0%, #fff 0%, #f3fbff 42%, #e6f5ff 100%);
+      border: 2px solid rgba(255,255,255,.95);
+      box-shadow: 0 25px 65px rgba(104,166,207,.24), inset 0 0 0 1px #cce8f8;
+    }
+    .detail-screen:has(#cinnamorollStars.visible) h2 { color:#69a9d3; text-shadow:0 2px 0 #fff, 0 5px 16px rgba(111,177,218,.18); }
+    .detail-screen:has(#cinnamorollStars.visible) #detailDescription { color:#719bb8; }
+    .detail-screen:has(#cinnamorollStars.visible) .detail-image { border:5px solid white; box-shadow:0 12px 28px rgba(103,167,208,.2); }
+    .cinnamoroll-stars {
+      width:min(100%, 690px); margin:26px auto 30px; padding:32px 24px 25px;
+      border:1px solid #c7e6f8; border-radius:34px; position:relative; isolation:isolate;
+      background:linear-gradient(155deg,rgba(255,255,255,.97),rgba(236,248,255,.92) 62%,rgba(225,243,255,.94));
+      box-shadow:0 18px 38px rgba(108,169,209,.15),inset 0 0 0 5px rgba(255,255,255,.58); overflow:hidden;
+    }
+    .cinnamoroll-stars::before,.cinnamoroll-stars::after { content:"✧　·　♡　·　✧"; position:absolute; z-index:-1; color:#b6ddf4; opacity:.55; letter-spacing:10px; font-size:20px; }
+    .cinnamoroll-stars::before { top:18px; left:18px; transform:rotate(-12deg); }
+    .cinnamoroll-stars::after { right:12px; bottom:18px; transform:rotate(10deg); }
+    .cinna-heading-mark { color:#8fc4e5; letter-spacing:5px; font-size:19px; margin-bottom:8px; }
+    .cinnamoroll-stars h3 { margin:0 0 9px; color:#559acb; font:700 clamp(25px,4vw,33px) "Fredoka",sans-serif; text-shadow:0 2px #fff; }
+    .cinnamoroll-stars .stars-instruction { color:#789fb9; font-size:14px; line-height:1.65; margin:0 auto 20px; }
+    .cinna-cloud { position:absolute; color:#fff; text-shadow:0 3px 12px rgba(123,184,221,.25); opacity:.85; pointer-events:none; }
+    .cloud-one { top:75px; right:24px; font-size:42px; }
+    .cloud-two { bottom:112px; left:14px; font-size:31px; }
+    .cinna-progress { max-width:490px; margin:0 auto 20px; text-align:left; }
+    .cinna-progress-label { display:flex; justify-content:space-between; color:#77a7c8; font:700 12px "Quicksand",sans-serif; margin-bottom:7px; }
+    .cinna-progress-track { height:9px; border-radius:99px; background:#dceefa; border:1px solid #c9e5f6; overflow:hidden; }
+    .cinna-progress-track span { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#a9d8f3,#78b9e2); transition:width .35s ease; }
+    .cinnamoroll-star-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; max-width:520px; margin:0 auto 21px; }
+    .cinnamoroll-star {
+      min-height:118px; padding:12px 7px 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+      border:1px solid #c5e4f6; border-radius:22px; color:#70add5;
+      background:linear-gradient(150deg,#fff 0%,#eff9ff 100%); box-shadow:0 7px 16px rgba(105,169,210,.12),inset 0 0 0 3px rgba(255,255,255,.8);
+      cursor:pointer; transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+    }
+    .cinna-card-number { font:700 10px "Quicksand",sans-serif; letter-spacing:2px; color:#a3c7df; }
+    .cinna-card-symbol { font-size:29px; line-height:1.1; color:#82bee4; text-shadow:0 3px 9px rgba(126,188,225,.25); }
+    .cinna-card-caption { font:600 10px "Quicksand",sans-serif; color:#91b4cb; }
+    .cinnamoroll-star:not(:disabled):hover,.cinnamoroll-star:not(:disabled):focus-visible { transform:translateY(-5px) rotate(-1deg); border-color:#8bc7eb; box-shadow:0 12px 22px rgba(105,169,210,.2); outline:2px solid #b6def5; outline-offset:2px; }
+    .cinnamoroll-star.is-locked { cursor:not-allowed; opacity:.58; background:linear-gradient(150deg,#f5faff,#e7f2f9); border-style:dashed; box-shadow:none; }
+    .cinnamoroll-star.is-revealed { background:linear-gradient(150deg,#fff,#e1f3ff); border-color:#8dc8eb; box-shadow:0 8px 19px rgba(105,169,210,.2),inset 0 0 0 2px #fff; }
+    .cinnamoroll-star.is-revealed .cinna-card-symbol { color:#5cabe0; }
+    .cinnamoroll-star.is-revealed .cinna-card-caption { color:#5799c6; font-weight:700; }
+    .cinnamoroll-reveal { min-height:74px; display:grid; place-items:center; padding:14px 18px; border-radius:23px; border:1px solid #c7e5f7; background:rgba(255,255,255,.88); color:#5799c6; font:700 20px "Fredoka",sans-serif; box-shadow:0 7px 17px rgba(111,166,204,.1); }
+    .cinnamoroll-reveal small { display:block; margin-top:4px; color:#91b5cc; font:600 12px "Quicksand",sans-serif; }
+    .cinna-footer-note { color:#9abbd1; font:600 11px "Quicksand",sans-serif; margin:15px 0 0; letter-spacing:.3px; }
+    @media(max-width:520px) { .cinnamoroll-stars{padding:27px 13px 22px;border-radius:27px}.cinnamoroll-star-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cinnamoroll-star{min-height:105px}.cloud-one{right:10px;font-size:30px}.cloud-two{left:5px;font-size:24px} }
+
+
+    /* My Melody: carta romántica en papel rosa y detalles florales */
+    .detail-screen:has(#mymelodyLetter.visible) {
+      width: min(100%, 900px);
+      background: radial-gradient(ellipse at 50% 0%, #fff 0%, #fff8fb 48%, #ffedf4 100%);
+      border: 2px solid rgba(255,255,255,.98);
+      box-shadow: 0 25px 65px rgba(204,119,153,.2), inset 0 0 0 2px #f8dce7;
+    }
+    .detail-screen:has(#mymelodyLetter.visible) h2 { color:#d47799; text-shadow:0 2px #fff, 0 5px 16px rgba(212,119,153,.15); }
+    .detail-screen:has(#mymelodyLetter.visible) #detailDescription { color:#a96f86; }
+    .detail-screen:has(#mymelodyLetter.visible) .detail-image { border:5px solid #fff; box-shadow:0 12px 28px rgba(202,125,154,.2); }
+    .mymelody-letter {
+      display:none; width:min(100%, 760px); margin:28px auto 30px; padding:30px clamp(15px,4vw,34px) 26px;
+      position:relative; isolation:isolate; overflow:hidden; border:1px solid #f0c7d7; border-radius:30px;
+      background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,244,248,.98) 58%,rgba(255,235,243,.96));
+      box-shadow:0 17px 38px rgba(196,111,145,.14),inset 0 0 0 5px rgba(255,255,255,.72);
+      text-align:center;
+    }
+    .mymelody-letter.visible { display:block; animation: melodyLetterIn .65s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes melodyLetterIn { from { opacity:0; transform:translateY(14px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .mymelody-letter::before,.mymelody-letter::after { content:"✿　♡　✿"; position:absolute; z-index:-1; color:#efbfd0; opacity:.45; letter-spacing:10px; font-size:18px; }
+    .mymelody-letter::before { top:15px; left:15px; transform:rotate(-10deg); }
+    .mymelody-letter::after { right:12px; bottom:12px; transform:rotate(9deg); }
+    .melody-letter-ribbon { display:inline-block; padding:7px 16px; border:1px solid #f2cad9; border-radius:999px; background:#fff7fa; color:#c77b98; font:700 12px "Quicksand",sans-serif; letter-spacing:.4px; }
+    .melody-letter-flower { margin:13px 0 3px; font-size:30px; filter:drop-shadow(0 4px 5px rgba(202,125,154,.18)); }
+    .mymelody-letter h3 { margin:0 0 7px; color:#cc7897; font:700 clamp(25px,4vw,34px) "Fredoka",sans-serif; }
+    .melody-letter-subtitle { margin:0 0 20px; color:#bd8a9e; font-size:13px; font-weight:700; }
+    .melody-letter-paper {
+      max-width:660px; margin:0 auto; padding:clamp(20px,4vw,34px); text-align:left;
+      border:1px solid #f2d9e2; border-radius:20px; background:rgba(255,255,255,.86);
+      box-shadow:0 7px 20px rgba(196,111,145,.08),inset 0 0 0 3px rgba(255,247,250,.9);
+      color:#805c6b; font:500 15px/1.9 "Quicksand",sans-serif; white-space:normal;
+    }
+    .melody-letter-paper p { margin:0 0 17px; }
+    .melody-letter-paper p:last-child { margin-bottom:0; }
+    .melody-letter-signoff { margin:20px 0 0; color:#cc7897; font:700 17px "Fredoka",sans-serif; }
+    .melody-letter-deco { position:absolute; color:#e5a9bf; opacity:.65; pointer-events:none; }
+    .melody-deco-left { top:42%; left:12px; font-size:25px; }
+    .melody-deco-right { right:15px; top:58%; font-size:25px; }
+    @media(max-width:520px) { .mymelody-letter { padding:24px 12px 22px; border-radius:24px; } .melody-letter-paper { padding:19px 16px; font-size:14px; line-height:1.8; } .melody-letter-deco { display:none; } }
+
+    /* My Melody: renovación visual del apartado completo */
+    .detail-screen:has(#mymelodyLetter.visible) {
+      position:relative;
+      padding:clamp(25px,4vw,42px) clamp(14px,3vw,30px) 30px;
+      border-radius:34px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 8% 14%, rgba(255,210,226,.52) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 94% 32%, rgba(255,224,235,.58) 0 9%, transparent 9.5%),
+        linear-gradient(160deg,#fffafd 0%,#fff3f7 52%,#ffedf3 100%);
+    }
+    .detail-screen:has(#mymelodyLetter.visible)::before,
+    .detail-screen:has(#mymelodyLetter.visible)::after {
+      content:"✿  ♡  ✧"; position:absolute; z-index:0; pointer-events:none;
+      color:#e8a9c0; opacity:.48; font-size:clamp(20px,3vw,31px); letter-spacing:9px;
+    }
+    .detail-screen:has(#mymelodyLetter.visible)::before { top:18px; left:20px; transform:rotate(-12deg); }
+    .detail-screen:has(#mymelodyLetter.visible)::after { right:18px; bottom:18px; transform:rotate(10deg); }
+    .detail-screen:has(#mymelodyLetter.visible) > :not(#mymelodyLetter) { position:relative; z-index:1; }
+    .detail-screen:has(#mymelodyLetter.visible) > div:first-child { color:#d88eaa; font-size:27px !important; letter-spacing:7px; margin-bottom:7px; }
+    .detail-screen:has(#mymelodyLetter.visible) h2 {
+      margin:4px 0 12px; font-size:clamp(27px,4vw,38px);
+      letter-spacing:.2px; color:#c96f91;
+    }
+    .detail-screen:has(#mymelodyLetter.visible) .detail-image {
+      width:clamp(150px,24vw,220px); height:clamp(150px,24vw,220px);
+      object-fit:contain; padding:9px; border:2px solid #f5d3df !important;
+      border-radius:32px; background:linear-gradient(145deg,#fff,#fff1f6);
+      box-shadow:0 14px 30px rgba(199,112,148,.17),inset 0 0 0 5px #fff !important;
+      margin:10px auto 12px; transition:transform .3s ease;
+    }
+    .detail-screen:has(#mymelodyLetter.visible) .detail-image:hover { transform:translateY(-4px) rotate(-2deg); }
+    .detail-screen:has(#mymelodyLetter.visible) #detailDescription {
+      max-width:560px; margin:0 auto 10px; padding:10px 18px;
+      border:1px solid #f4d5e0; border-radius:999px; background:rgba(255,255,255,.72);
+      color:#a96f86; font-size:14px; line-height:1.65;
+    }
+    .mymelody-letter {
+      margin:27px auto 26px; padding:clamp(24px,4vw,38px) clamp(14px,3vw,32px) 30px;
+      border:1px solid #edbfd0; border-radius:34px;
+      background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,246,249,.98) 48%,rgba(255,235,243,.98));
+      box-shadow:0 20px 45px rgba(194,105,142,.16),inset 0 0 0 6px rgba(255,255,255,.8);
+    }
+    .melody-letter-ribbon { padding:8px 18px; background:#fff5f8; box-shadow:0 4px 12px rgba(202,125,154,.08); letter-spacing:.8px; }
+    .melody-letter-flower { margin:17px 0 5px; font-size:38px; color:#e5a0b9; }
+    .mymelody-letter h3 { font-size:clamp(27px,4vw,36px); letter-spacing:.2px; }
+    .melody-letter-subtitle { margin-bottom:24px; color:#b47b92; letter-spacing:.3px; }
+    .melody-letter-paper {
+      max-width:680px; padding:clamp(22px,4vw,38px); border:1px solid #f0d3de;
+      border-radius:22px; background:linear-gradient(90deg,#fff9fb 0 34px,#fff 34px 100%);
+      box-shadow:0 10px 25px rgba(190,111,143,.09),inset 0 0 0 4px #fff8fa;
+      color:#765564; font-size:clamp(14px,1.5vw,15.5px); line-height:2;
+    }
+    .melody-letter-paper p { padding-left:9px; margin-bottom:19px; }
+    .melody-letter-paper p:last-child { margin-bottom:0; }
+    .melody-letter-signoff { display:inline-block; margin:22px 0 0; padding:10px 20px; border:1px solid #f1cada; border-radius:999px; background:#fff7fa; box-shadow:0 5px 14px rgba(196,111,145,.08); }
+    .detail-screen:has(#mymelodyLetter.visible) .back-button { position:relative; z-index:2; border-color:#e9bfd0; background:#fff8fb; color:#bd7390; box-shadow:0 7px 16px rgba(190,111,143,.1); }
+    @media(max-width:520px) {
+      .detail-screen:has(#mymelodyLetter.visible) { padding:25px 12px 22px; border-radius:25px; }
+      .detail-screen:has(#mymelodyLetter.visible) #detailDescription { border-radius:18px; }
+      .mymelody-letter { margin:22px auto; padding:23px 11px 22px; border-radius:25px; }
+      .melody-letter-paper { background:linear-gradient(90deg,#fff9fb 0 20px,#fff 20px 100%); padding:19px 14px 19px 22px; font-size:13.5px; line-height:1.85; }
+      .melody-letter-paper p { padding-left:3px; }
+    }
+
+
+
+    /* Pulido visual del selector y bloqueo más evidente */
+    .next-screen {
+      border: 4px solid rgba(255,255,255,.96);
+      box-shadow: 0 28px 75px rgba(190, 105, 145, .19), inset 0 0 0 1px rgba(239, 183, 207, .45);
+    }
+    .next-screen h2 {
+      margin-top: 15px;
+      margin-bottom: 8px;
+      letter-spacing: .2px;
+      color: #c85f8b;
+    }
+    .next-screen > p {
+      display: inline-block;
+      margin: 0 auto 8px;
+      padding: 8px 16px;
+      border: 1px solid #f5d2e0;
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      color: #ad7890;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(190,105,145,.07);
+    }
+    .character-grid {
+      gap: clamp(12px, 2vw, 20px);
+      margin-top: 25px;
+    }
+    .character-card {
+      min-height: 220px;
+      padding: 15px 12px 17px;
+      border-width: 2px;
+      border-radius: 28px;
+      box-shadow: 0 12px 25px rgba(180, 112, 143, .13), inset 0 0 0 4px rgba(255,255,255,.78);
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease, opacity .22s ease;
+    }
+    .character-card img {
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 7px 15px rgba(160, 112, 135, .09);
+    }
+    .character-card span {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 3px 9px rgba(160, 112, 135, .07);
+    }
+    .character-card.is-unlocked:hover,
+    .character-card.is-unlocked:focus-visible {
+      transform: translateY(-7px) scale(1.035);
+      box-shadow: 0 19px 30px rgba(190, 105, 145, .2), inset 0 0 0 4px #fff;
+    }
+    .character-card.is-locked,
+    .character-card:disabled.is-locked {
+      opacity: 1;
+      filter: saturate(.45);
+      background: linear-gradient(145deg, #f7f3f5 0%, #eee8ec 100%);
+      border-color: #e3d6dd;
+      box-shadow: 0 7px 17px rgba(130, 105, 118, .09), inset 0 0 0 4px rgba(255,255,255,.65);
+    }
+    .character-card.is-locked img {
+      filter: grayscale(.9) blur(6px);
+      opacity: .42;
+      transform: scale(1.04);
+    }
+    .character-card.is-locked::before {
+      content: "🔒";
+      position: absolute;
+      z-index: 2;
+      top: 43%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255,255,255,.95);
+      border-radius: 50%;
+      background: rgba(255,255,255,.82);
+      color: #a58d99;
+      font: 700 21px "Quicksand", sans-serif;
+      box-shadow: 0 6px 18px rgba(100,75,90,.16);
+      backdrop-filter: blur(5px);
+      pointer-events: none;
+    }
+    .character-card.is-locked span {
+      color: #a99aa1 !important;
+      background: rgba(255,255,255,.55);
+    }
+    .character-card.is-locked::after { opacity: .35; }
+    @media (max-width: 560px) {
+      .character-card { min-height: 180px; }
+      .character-card.is-locked::before { width: 42px; height: 42px; font-size: 18px; }
+      .next-screen > p { font-size: 12px; }
+    }
+
+
+    /* Acabado final del selector */
+    .next-screen {
+      border-radius: 38px;
+      padding-top: clamp(34px, 5vw, 48px);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255,218,235,.72), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(255,237,245,.85), transparent 30%),
+        linear-gradient(145deg, #fff 0%, #fff7fa 52%, #fffafd 100%);
+    }
+    .selector-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border: 1px solid #f5d5e2;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      color: #c47b99;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: 0 5px 14px rgba(190,105,145,.08);
+    }
+    .selector-mascot {
+      margin: 15px auto 0;
+      color: #e69ab8;
+      font-size: 23px;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 0 #fff;
+    }
+    .next-screen h2 {
+      margin: 8px 0 10px;
+      color: #c85f8b;
+      font-family: "Fredoka", "Trebuchet MS", sans-serif;
+      font-size: clamp(29px, 5vw, 39px);
+      letter-spacing: .25px;
+      text-shadow: 0 2px 0 #fff, 0 5px 14px rgba(212,93,141,.12);
+    }
+    .next-screen > p {
+      max-width: 470px;
+      display: block;
+      padding: 0;
+      margin: 0 auto 10px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      color: #a9788d;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .character-grid {
+      gap: clamp(13px, 2vw, 20px);
+      margin: 27px 0 28px;
+    }
+    .character-card {
+      min-height: 236px;
+      padding: 16px 13px 18px;
+      border-radius: 30px;
+      box-shadow: 0 13px 28px rgba(180,112,143,.12), inset 0 0 0 4px rgba(255,255,255,.84);
+    }
+    .character-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      padding: 9px;
+      border-radius: 22px;
+      margin-bottom: 13px;
+      transition: transform .25s ease, filter .25s ease;
+    }
+    .character-card.is-unlocked:hover img { transform: translateY(-3px) scale(1.035); }
+    .character-card span {
+      font-size: clamp(13px, 1.7vw, 17px);
+      font-weight: 700;
+      letter-spacing: .1px;
+    }
+    .character-card.is-locked,
+    .character-card:disabled.is-locked {
+      filter: saturate(.35);
+      background: linear-gradient(145deg, #f3eef1 0%, #e9e1e6 100%);
+      border-color: #e0d2da;
+      box-shadow: 0 7px 17px rgba(130,105,118,.08), inset 0 0 0 4px rgba(255,255,255,.58);
+    }
+    .character-card.is-locked img {
+      filter: grayscale(1) blur(9px);
+      opacity: .25;
+      transform: scale(1.08);
+    }
+    .character-card.is-locked span {
+      filter: blur(1.2px);
+      opacity: .55;
+    }
+    .character-card.is-locked::before { top: 44%; }
+    .next-screen .back-button {
+      border-radius: 999px;
+      padding: 11px 23px;
+      border: 1px solid #f0c8d9;
+      background: rgba(255,255,255,.9);
+      color: #bd7390;
+      box-shadow: 0 6px 15px rgba(190,111,143,.1);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .next-screen .back-button:hover { transform: translateY(-2px); box-shadow: 0 9px 19px rgba(190,111,143,.16); }
+    @media (max-width: 560px) {
+      .next-screen { padding: 31px 16px 26px; }
+      .character-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        overflow: visible;
+        padding: 8px 0 12px;
+      }
+      .character-card {
+        min-height: 0;
+        max-width: none;
+        width: 100%;
+        padding: 11px 9px 13px;
+      }
+      .character-card img { margin-bottom: 9px; }
+      .character-card span { font-size: 14px; padding: 6px 9px; }
+      .next-screen > p { font-size: 13px; }
+    }
+
+
+    /* Refuerzo final: los nombres bloqueados quedan completamente ilegibles */
+    .character-card.is-locked span,
+    .character-card:disabled.is-locked span {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+      filter: blur(12px) !important;
+      opacity: .08 !important;
+      background: transparent !important;
+      user-select: none !important;
+      pointer-events: none !important;
+    }
+    .character-card.is-locked span::after,
+    .character-card:disabled.is-locked span::after {
+      content: none !important;
+    }
+
+
+
+    /* My Melody: mismo lenguaje visual que el regalo de Pompompurin, en rosa */
+    .detail-screen:has(#mymelodyLetter.visible) {
+      width:min(100%,680px);
+      padding:34px 26px;
+      background:linear-gradient(180deg,#fffafd 0%,#ffeef4 100%);
+      border-color:#fff8fb;
+      box-shadow:0 24px 60px rgba(190,105,145,.18),inset 0 0 0 2px rgba(242,190,210,.62);
+    }
+    .detail-screen:has(#mymelodyLetter.visible) h2 { color:#bd7390; }
+    .detail-screen:has(#mymelodyLetter.visible) .detail-image {
+      background:radial-gradient(circle,#fff 0%,#fbe0ea 100%);
+      border:4px solid #fff;
+      box-shadow:0 9px 22px rgba(190,105,145,.16);
+    }
+    .detail-screen:has(#mymelodyLetter.visible) #detailDescription { color:#a96f86; }
+    .mymelody-letter {
+      display:none;
+      width:min(100%,540px);
+      margin:22px auto 24px;
+      padding:20px;
+      border:2px solid #edc2d2;
+      border-radius:22px;
+      background:linear-gradient(180deg,#fffafd 0%,#ffedf4 100%);
+      box-shadow:0 7px 18px rgba(190,105,145,.11);
+      text-align:center;
+    }
+    .mymelody-letter.visible { display:block; animation:melodyLetterIn .55s ease both; }
+    .mymelody-letter::before,.mymelody-letter::after { content:none; }
+    .melody-letter-ribbon {
+      display:inline-block;
+      padding:7px 15px;
+      border:1px solid #efc6d6;
+      border-radius:999px;
+      background:#fff9fc;
+      color:#bd7390;
+      font:700 11px "Quicksand",sans-serif;
+      letter-spacing:.7px;
+    }
+    .melody-letter-flower { margin:11px 0 2px; color:#d98eaa; font-size:27px; }
+    .mymelody-letter h3 { margin:0 0 6px; color:#a96f86; font:700 23px "Fredoka",sans-serif; }
+    .melody-letter-subtitle { margin:0 0 17px; color:#bd8a9e; font-size:12px; font-weight:700; }
+    .melody-letter-paper {
+      max-width:none;
+      padding:22px 20px;
+      border:2px solid #e9bfd0;
+      border-radius:12px 22px 12px 22px;
+      background:
+        radial-gradient(ellipse at top left,rgba(255,255,255,.8),transparent 55%),
+        repeating-linear-gradient(0deg,transparent 0 29px,rgba(190,111,143,.12) 30px 31px),
+        linear-gradient(135deg,#fff9fc,#fbe7ef 58%,#fff4f8);
+      box-shadow:inset 0 0 18px rgba(160,91,121,.07),0 5px 14px rgba(190,105,145,.08);
+      color:#805c6b;
+      font:600 14px/1.9 "Quicksand",sans-serif;
+      text-align:left;
+      white-space:normal;
+    }
+    .melody-letter-paper p { margin:0 0 17px; padding:0; }
+    .melody-letter-paper p:last-child { margin-bottom:0; }
+    .melody-letter-signoff {
+      display:inline-block;
+      margin:17px 0 0;
+      padding:8px 16px;
+      border:1px solid #edc6d6;
+      border-radius:999px;
+      background:#fff8fb;
+      color:#a96f86;
+      font:700 14px "Fredoka",sans-serif;
+      box-shadow:0 4px 11px rgba(190,105,145,.08);
+    }
+    .detail-screen:has(#mymelodyLetter.visible) .back-button {
+      border-color:#e9bfd0;
+      color:#a96f86;
+      background:#fffafd;
+    }
+    @media(max-width:520px) {
+      .detail-screen:has(#mymelodyLetter.visible) { padding:26px 13px; }
+      .mymelody-letter { padding:15px 12px; }
+      .melody-letter-paper { padding:18px 15px; font-size:13px; line-height:1.85; }
+    }
+
+    /* My Melody completa y proporcionada dentro del círculo de bienvenida. */
+    .character-wrap .character {
+      width: 185px;
+      height: 185px;
+      padding: 0;
+      border-radius: 0;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 8px rgba(190, 113, 145, 0.18));
+    }
+    @media (max-width: 480px) {
+      .character-wrap .character {
+        width: 155px;
+        height: 155px;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
+
+  <main>
+    <section class="welcome-card" id="welcomeScreen">
+      <div class="card-lace" aria-hidden="true"></div>
+
+      <div class="badge" id="welcomeBadge">♡ Nuestro pequeño mundo ♡</div>
+
+      <div class="character-wrap">
+        <span class="deco d1" aria-hidden="true">✿</span>
+        <span class="deco d2" aria-hidden="true">✿</span>
+        <span class="deco d3" aria-hidden="true">✧</span>
+        <span class="deco d4" aria-hidden="true">♡</span>
+        <img
+          class="character"
+          src="mymelody.png"
+          alt="My Melody"
+        >
+      </div>
+
+      <h1 id="welcomeTitle">Felices 2 meses</h1>
+      <div class="divider" aria-hidden="true">♡</div>
+      <p class="subtitle" id="welcomeSubtitle">Preparé algo especial para vos ♡</p>
+      <button class="start-button" id="startButton" type="button">¿Vamos? ♡</button>
+      <p class="footer-note" id="welcomeFooter">Hecho con mucho amor</p>
+    </section>
+
+    <!-- Selector de personajes -->
+    <section class="next-screen" id="nextScreen" aria-live="polite">
+      <div class="selector-kicker">✧ ESPERO DISFRUTES MI REGALITO ✧</div>
+      <div class="selector-mascot" aria-hidden="true">(˶ᵔ ᵕ ᵔ˶) ♡</div>
+      <h2>HOLA AMOR DE MI CORAZÓN!!!!!</h2>
+      <p>Descubrí cada cosa a tu ritmo. Al abrir uno, el siguiente se desbloquea ♡</p>
+
+      <div class="character-grid">
+        <button class="character-card" type="button" data-character="pompompurin">
+          <img src="pompompurin.png" alt="Pompompurin">
+          <span>Pompompurin</span>
+        </button>
+        <button class="character-card" type="button" data-character="cinnamoroll">
+          <img src="cinna.png" alt="Cinnamoroll">
+          <span>Cinnamoroll</span>
+        </button>
+        <button class="character-card" type="button" data-character="hellokitty">
+          <img src="hellokitty.png" alt="Hello Kitty">
+          <span>Hello Kitty</span>
+        </button>
+        <button class="character-card" type="button" data-character="mymelody">
+          <img src="mymelody.png" alt="My Melody">
+          <span>My Melody</span>
+        </button>
+      </div>
+      <button class="back-button" id="backButton" type="button">← Volver</button>
+    </section>
+
+    <!-- Pantalla individual: cambia según el personaje elegido -->
+    <section class="detail-screen" id="detailScreen" aria-live="polite">
+      <div style="font-size:34px" aria-hidden="true">♡ ✨ ♡</div>
+      <h2 id="detailTitle">¡Hola!</h2>
+      <img class="detail-image" id="detailImage" src="" alt="">
+      <p id="detailDescription"></p>
+
+      <!-- FOTO HELLO KITTY: reemplazá el archivo si querés usar otra imagen. -->
+      <div class="hellokitty-gallery" id="hellokittyGallery">
+        <h3 class="hellokitty-gallery-title">Nuestra primera videollamada</h3>
+        <figure class="hellokitty-photo"><img src="hellokitty-foto-01.jpg" alt="Nuestro momento jugando" onerror="this.style.display='none'"><figcaption>Sé que no te gustó mucho esta foto, pero es un recuerdo muy especial para mí ♡</figcaption></figure>
+        <section class="hellokitty-memories" aria-label="Mis cosas favoritas de ese momento">
+          <h3 class="hellokitty-memories-title">Mis cosas favoritas de ese momento</h3>
+          <div class="hellokitty-memory-grid">
+            <button class="hellokitty-memory-card" type="button" data-memory-card="1" aria-label="Recuerdo 1"><span class="hellokitty-memory-number">1</span><span class="hellokitty-memory-text">Poder verte a los ojos por primera vez</span><span class="hellokitty-memory-hint">Tocá para descubrir ♡</span></button>
+            <button class="hellokitty-memory-card is-locked" type="button" data-memory-card="2" aria-label="Recuerdo 2" disabled><span class="hellokitty-memory-number">2</span><span class="hellokitty-memory-text">Poder apreciar con lujo de detalle lo hermosa que sos</span><span class="hellokitty-memory-hint">🔒 Se desbloquea al descubrir el anterior</span></button>
+            <button class="hellokitty-memory-card is-locked" type="button" data-memory-card="3" aria-label="Recuerdo 3" disabled><span class="hellokitty-memory-number">3</span><span class="hellokitty-memory-text">Poder ver cómo cada una de mis palabras te ponían progresivamente más roja</span><span class="hellokitty-memory-hint">🔒 Se desbloquea al descubrir el anterior</span></button>
+            <button class="hellokitty-memory-card is-locked" type="button" data-memory-card="4" aria-label="Recuerdo 4" disabled><span class="hellokitty-memory-number">4</span><span class="hellokitty-memory-text">Poder ver cómo gesticulás al hablar</span><span class="hellokitty-memory-hint">🔒 Se desbloquea al descubrir el anterior</span></button>
+            <button class="hellokitty-memory-card is-locked" type="button" data-memory-card="5" aria-label="Recuerdo 5" disabled><span class="hellokitty-memory-number">5</span><span class="hellokitty-memory-text">Que me hayas dado tu confianza para verte aun cuando me has dicho que es la primera vez que lo hacés desarreglada</span><span class="hellokitty-memory-hint">🔒 Se desbloquea al descubrir el anterior</span></button>
+            <button class="hellokitty-memory-card is-locked" type="button" data-memory-card="6" aria-label="Recuerdo 6" disabled><span class="hellokitty-memory-number">6</span><span class="hellokitty-memory-text">Tu sonrisa... sin dudas es mi cosa favorita de la lista.</span><span class="hellokitty-memory-hint">🔒 Se desbloquea al descubrir el anterior</span></button>
+          </div>
+        </section>
+      </div>
+
+
+
+
+      <section class="cinnamoroll-stars" id="cinnamorollStars" aria-label="Apodos para descubrir">
+        <div class="cinna-cloud cloud-one" aria-hidden="true">☁</div>
+        <div class="cinna-cloud cloud-two" aria-hidden="true">☁</div>
+        <div class="cinna-heading-mark" aria-hidden="true">☁︎　✧　♡　✧</div>
+        <h3>Mis apodos favoritos para vos, amor</h3>
+        <p class="stars-instruction">Cada cuadrito guarda una forma distinta de llamarte.<br>Descubrilos de a poquito, en orden.</p>
+        <div class="cinna-progress" aria-live="polite">
+          <div class="cinna-progress-label"><span id="cinnaProgressText">0 de 7 apodos descubiertos</span><span>♡</span></div>
+          <div class="cinna-progress-track"><span id="cinnaProgressFill"></span></div>
+        </div>
+        <div class="cinnamoroll-star-grid">
+          <button class="cinnamoroll-star" type="button" data-nickname="Mi pastelito" aria-label="Descubrir apodo 1"><span class="cinna-card-number">01</span><span class="cinna-card-symbol">✦</span><span class="cinna-card-caption">Tocá para abrir</span></button>
+          <button class="cinnamoroll-star is-locked" type="button" data-nickname="Mi muñeca bonita" aria-label="Apodo 2 bloqueado" disabled><span class="cinna-card-number">02</span><span class="cinna-card-symbol">🔒</span><span class="cinna-card-caption">Bloqueado</span></button>
+          <button class="cinnamoroll-star is-locked" type="button" data-nickname="Mi cachetoncita bella" aria-label="Apodo 3 bloqueado" disabled><span class="cinna-card-number">03</span><span class="cinna-card-symbol">🔒</span><span class="cinna-card-caption">Bloqueado</span></button>
+          <button class="cinnamoroll-star is-locked" type="button" data-nickname="Mi chiquita hermosa" aria-label="Apodo 4 bloqueado" disabled><span class="cinna-card-number">04</span><span class="cinna-card-symbol">🔒</span><span class="cinna-card-caption">Bloqueado</span></button>
+          <button class="cinnamoroll-star is-locked" type="button" data-nickname="Amor de mi vida" aria-label="Apodo 5 bloqueado" disabled><span class="cinna-card-number">05</span><span class="cinna-card-symbol">🔒</span><span class="cinna-card-caption">Bloqueado</span></button>
+          <button class="cinnamoroll-star is-locked" type="button" data-nickname="Mi bebé" aria-label="Apodo 6 bloqueado" disabled><span class="cinna-card-number">06</span><span class="cinna-card-symbol">🔒</span><span class="cinna-card-caption">Bloqueado</span></button>
+          <button class="cinnamoroll-star is-locked" type="button" data-nickname="Mi princesa" aria-label="Apodo 7 bloqueado" disabled><span class="cinna-card-number">07</span><span class="cinna-card-symbol">🔒</span><span class="cinna-card-caption">Bloqueado</span></button>
+        </div>
+        <div class="cinnamoroll-reveal" id="cinnamorollReveal" aria-live="polite">Tu primer apodo te está esperando ♡<small>Elegí el cuadrito número 1 para comenzar</small></div>
+        <p class="cinna-footer-note"> ♡</p>
+      </section>
+
+      <section class="mymelody-letter" id="mymelodyLetter" aria-label="Carta para vos">
+        <div class="melody-letter-deco melody-deco-left" aria-hidden="true">✿</div>
+        <div class="melody-letter-deco melody-deco-right" aria-hidden="true">♡</div>
+        <div class="melody-letter-ribbon">♡ Unas palabras desde mi corazón ♡</div>
+        <div class="melody-letter-flower" aria-hidden="true">♡</div>
+        <h3>Desde lo más profundo de mi ser</h3>
+        <p class="melody-letter-subtitle">Para el amor de mi vida.</p>
+        <div class="melody-letter-paper">
+          <p>Siempre me cuesta empezar esto, a pesar de tener tantas cosas para decir todo el tiempo, en el momento en el que entras a escena quedo mudo al instante.</p>
+
+          <p>Como si de un hechizo se tratara, pierdo la noción de la realidad y del tiempo, es casi como si estuviera atrapado en una ilusión, una ilusión que no parecería real de no ser por el hecho de que tu sonrisa me mantenga cuerdo.</p>
+
+          <p>Es sumamente dificil para alguien de carne y hueso como yo comprender lo que mi alma intenta expresar a través de palabras cada que decide escribir por mi.</p>
+
+          <p>A pesar de ser algo externo a mi carne, no siento temor al dejarla escribir estos textos pues, se de sobra cual es el motivo de que ella sienta tal inspiración.</p>
+
+          <p>Dichoso yo al tener la cualidad de poder expresar lo que siento por vos mediante la escritura, de poder fusionar los sentimientos de mi corazón con los de mi alma y poder darme el lujo de expresarlos de esta manera.</p>
+
+          <p>Tan pronto noto a quien tanto daño te hizo, dentro de mi se emanan ansias con dejar huellas en su mirada, que el vaivén de mis piernas tiñan granate ese velo de seda cara, de encadenarlo al suelo, privar del vuelo a sus alas imitando el brillo y el frío que tiene el filo del mañana.</p>
+
+          <p>Como una melodía cuidadosamente compuesta por los ángeles aún ronda por mi cabeza la primera vez que me dijiste "Te amo".</p>
+
+          <p>No fue una casualidad ni un simple capricho, fue algo salido de lo más profundo de tu ser.</p>
+
+          <p>De no ser así hubiera sido incapaz de impregnar mi mente con el fuego de la pasión, la ilusión del amor y la esperanza de un futuro soñado.</p>
+
+          <p>Dicen que: el amor es la maldición más retorcida que existe, que no hay peor maldición que el amor, que el amor no es para cualquiera.</p>
+
+          <p>Amada mía, si el amor no es para mi entonces me convertiría a mi mismo en una maldición, para vivir juntos para siempre.</p>
+
+          <p>Este sol no es ilusorio cual gwynevere, es real como la determinación de alguien marchito intentando calmar su sed embriagándose con la esperanza de un mundo mejor, de soñar con poder entregarle su llama al santuario del corazón de su amada para así arder por la eternidad, extinguir la era de laoscuridad.</p>
+
+          <p>Aunque el mundo entero estuviera en tu contra yo seguiría siendo tu caballero</p>
+
+          <p>No me importaría tener que luchar contra oleadas inmensas de enemigos con tal de verte rebosante de felicidad cada momento.</p>
+
+          <p>Tendría la fuerza suficiente para acabar con todos, para crear miles de estrellas con tus ojos y escribir tu nombre en el cielo nocturno con ellas.</p>
+
+          <p>Podría usar el universo entero como lienzo para declararte mi amor una y otra vez</p>
+
+          <p>Comparar cada cosa bonita en él con tus ojos, solo para demostrarte que todo lo que digo es cierto, que no existe cosa más hermosa que ellos.</p>
+
+          <p>Te ví en sueños y me pedías por favor que te encontrara, estabas perdida, esstabas asustada</p>
+
+          <p>Recuerdos de vidas pasadas invadían mi mente, cosas que no podía comprender</p>
+
+          <p>Habían estrellas, planetas, sistemas solares enteros, galaxias</p>
+
+          <p>Pude haber olvidado aquellos recuerdos de no ser por un detalle que a día de hoy sigue rondando en lo más profundo de mi cabeza</p>
+
+          <p>Todo estaba dividido en pares, siempre todo lo ha estado</p>
+
+          <p>Solo debía encontrarte, debía encontrar a mi par.</p>
+
+          <p>Te amo con todo mi ser, con toda mi alma.</p>
+
+          <p>Quiero pasar el resto de mis días a tu lado.</p>
+        </div>
+        <div class="melody-letter-signoff">De Matt para su razón de existir...</div>
+      </section>
+
+      <div class="pompom-gift" id="pompomGift">
+        <section class="gift-panel music-panel" aria-label="Reproductor de música">
+          <div class="music-icon" aria-hidden="true">♪</div>
+          <h3>Te dedico esta canción</h3>
+          <p class="music-caption">Desde lo más profundo de mi ser, espero te guste ♡</p>
+          <!-- Poné tu archivo de audio en esta misma carpeta con el nombre cancion.mp3 -->
+          <audio id="pompomAudio" preload="metadata">
+            <source src="cancion.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+          </audio>
+          <div class="pretty-player" id="prettyPlayer">
+            <div class="player-topline">
+              <span class="player-tag">⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔</span>
+              <span class="player-sparkle" aria-hidden="true">✧</span>
+            </div>
+            <div class="player-disc" aria-hidden="true">
+              <div class="disc-center">♪</div>
+            </div>
+            <p class="player-track-title">Bemaste-Tiago PZK</p>
+            <p class="player-track-subtitle">Un pedacito de nosotros ♡</p>
+            <div class="player-progress-wrap">
+              <input class="player-progress" id="pompomProgress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posición de la canción">
+              <div class="player-times"><span id="pompomCurrentTime">0:00</span><span id="pompomDuration">0:00</span></div>
+            </div>
+            <div class="player-volume">
+              <span class="volume-icon" aria-hidden="true">🔈</span>
+              <input class="volume-slider" id="pompomVolume" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Regular volumen">
+              <span class="volume-icon" aria-hidden="true">🔊</span>
+            </div>
+            <div class="player-controls">
+              <span class="player-note" aria-hidden="true">♫</span>
+              <button class="player-play" id="pompomPlay" type="button" aria-label="Reproducir canción">
+                <span id="pompomPlayIcon" aria-hidden="true">▶</span>
+              </button>
+              <span class="player-note" aria-hidden="true">♪</span>
+            </div>
+            <div class="player-equalizer" id="pompomEqualizer" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <p class="music-hint">Te amo, cachetoncita hermosa ♡</p>
+        </section>
+
+        <section class="gift-panel parchment">
+          <h3>✉ Para mi primer amor</h3>
+          <div class="parchment-text" id="parchmentMessage">Entre tantas canciones que pude haber elegido para este momento, me decidí por esta.
+De corazón, creo que es la que más se acerca a todo esto que estoy sintiendo en este instante y que soy consciente de que será así por el resto de mis días.
+Por más corta que digan que es la vida, no me preocupa cuánto tiempo pasemos en esta; sé que habrá miles de millones más y estoy listo para pasar el resto de ellas junto a vos.
+Sin importar cómo te encuentres o lo mal que la estés pasando, quiero ser yo a quien recurras en esos días grises.
+Estoy dispuesto a brindarte todo. Lo daré todo por mi primer amor, por la mujer de mis sueños, por el amor de todas mis vidas.
+Espero que la canción se encargue de transmitirte el sentimiento que le falta a este texto, ese que solo la música puede expresar.
+Prometo no dejar de amarte hasta el final.
+Te daré mi futuro, mi corazón, mi cuerpo y todo mi ser. Estaremos juntos para siempre.</div>
+        </section>
+      </div>
+      <button class="back-button" id="detailBackButton" type="button">← Volver a los personajes</button>
+    </section>
+  </main>
+
+  <script>
+    /*
+      ✿ TEXTOS EDITABLES ✿
+      Cambiá solamente lo que está entre comillas.
+      No hace falta modificar el HTML ni los estilos.
+    */
+    const TEXTOS = {
+      etiqueta: "♡ Con mucho cariño para el amor de mi alma ♡",
+      titulo: "Felices 2 meses",
+      subtitulo: "Preparé algo especial para vos ♡",
+      boton: "¿Vamos? ♡",
+      pie: "Hecho con mucho amor"
+    };
+
+    document.getElementById("welcomeBadge").textContent = TEXTOS.etiqueta;
+    document.getElementById("welcomeTitle").textContent = TEXTOS.titulo;
+    document.getElementById("welcomeSubtitle").textContent = TEXTOS.subtitulo;
+    document.getElementById("startButton").textContent = TEXTOS.boton;
+    document.getElementById("welcomeFooter").textContent = TEXTOS.pie;
+
+    // Generar corazones y destellos flotantes suaves en el fondo
+    const particlesContainer = document.getElementById("bgParticles");
+    const symbols = ["♡", "✧", "✿", "♡", "✦"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "particle";
+      span.textContent = symbols[i % symbols.length];
+      span.style.left = Math.random() * 100 + "%";
+      span.style.fontSize = (14 + Math.random() * 14) + "px";
+      span.style.animationDuration = (9 + Math.random() * 9) + "s";
+      span.style.animationDelay = (Math.random() * 8) + "s";
+      particlesContainer.appendChild(span);
+    }
+const welcomeScreen = document.getElementById("welcomeScreen");
+    const nextScreen = document.getElementById("nextScreen");
+    const detailScreen = document.getElementById("detailScreen");
+
+    // Cada personaje abre su propia vista con imagen y texto.
+    const personajes = {
+      pompompurin: {
+        nombre: "¡Hola, soy Pompompurin! ",
+        imagen: "pompompurin.png",
+        descripcion: "Tu novio me dijo que te ama mucho así que decidimos prepararte este apartado para ti. ♡"
+      },
+      cinnamoroll: {
+        nombre: "¡Hola, soy Cinnamoroll!",
+        imagen: "cinna.png",
+        descripcion: "Tu noviecito me habló sobre sus apodos favoritos para ti, aquí tienes algunos de ellos. ♡"
+      },
+      hellokitty: {
+        nombre: "¡Hola, soy Hello Kitty! ",
+        imagen: "hellokitty.png",
+        descripcion: "Tu noviecito me habló de ti, me contó sobre su momento favorito y elegimos esta fotito"
+      },
+      mymelody: {
+        nombre: "¡Hola, soy My Melody!",
+        imagen: "mymelody.png",
+        descripcion: "Y para terminar, tu noviecito me encargó dejarte esto para ti♡"
+      }
+    };
+
+
+    // Regalo especial de Pompompurin: reproductor de música y pergamino.
+    const hellokittyGallery = document.getElementById("hellokittyGallery");
+    const cinnamorollStars = document.getElementById("cinnamorollStars");
+    const mymelodyLetter = document.getElementById("mymelodyLetter");
+    const cinnamorollReveal = document.getElementById("cinnamorollReveal");
+    const cinnaStars = Array.from(document.querySelectorAll(".cinnamoroll-star"));
+    const cinnaProgressText = document.getElementById("cinnaProgressText");
+    const cinnaProgressFill = document.getElementById("cinnaProgressFill");
+    let cinnaUnlockedCount = 0;
+    cinnaStars.forEach((star, index) => {
+      star.addEventListener("click", () => {
+        if (star.disabled || star.classList.contains("is-revealed")) return;
+        star.classList.add("is-revealed");
+        star.setAttribute("aria-label", `Apodo ${index + 1}: ${star.dataset.nickname}`);
+        star.querySelector(".cinna-card-symbol").textContent = "✦";
+        star.querySelector(".cinna-card-caption").textContent = star.dataset.nickname;
+        star.disabled = true;
+        cinnaUnlockedCount += 1;
+        const nextStar = cinnaStars[index + 1];
+        if (nextStar) {
+          nextStar.disabled = false;
+          nextStar.classList.remove("is-locked");
+          nextStar.setAttribute("aria-label", `Descubrir apodo ${index + 2}`);
+          nextStar.querySelector(".cinna-card-symbol").textContent = "✧";
+          nextStar.querySelector(".cinna-card-caption").textContent = "Tocá para abrir";
+        }
+        cinnaProgressText.textContent = `${cinnaUnlockedCount} de 7 apodos descubiertos`;
+        cinnaProgressFill.style.width = `${(cinnaUnlockedCount / 7) * 100}%`;
+        cinnamorollReveal.innerHTML = "";
+        const nickname = document.createElement("span");
+        nickname.textContent = star.dataset.nickname;
+        const heart = document.createElement("small");
+        heart.textContent = cinnaUnlockedCount === 7 ? "Eso es todo por acá. Te amo ♡" : "Un apodo más, porque te amo muchísimo ♡";
+        cinnamorollReveal.append(nickname, heart);
+      });
+    });
+    // Los recuerdos se descubren en orden: cada clic habilita el siguiente.
+    const memoryCards = Array.from(document.querySelectorAll("[data-memory-card]"));
+    memoryCards.forEach((card, index) => {
+      card.addEventListener("click", () => {
+        if (card.disabled || card.classList.contains("is-revealed")) return;
+        card.classList.remove("is-locked");
+        card.classList.add("is-revealed");
+        card.querySelector(".hellokitty-memory-hint").textContent = "Descubierto ♡";
+        card.setAttribute("aria-label", `Recuerdo ${index + 1}: descubierto`);
+        const nextCard = memoryCards[index + 1];
+        if (nextCard) {
+          nextCard.disabled = false;
+          nextCard.classList.remove("is-locked");
+          nextCard.querySelector(".hellokitty-memory-hint").textContent = "Tocá para descubrir ♡";
+        }
+      });
+    });
+    const pompomGift = document.getElementById("pompomGift");
+    const pompomAudio = document.getElementById("pompomAudio");
+    const parchmentMessage = document.getElementById("parchmentMessage");
+
+    // Controles del reproductor visual de Pompompurin.
+    const prettyPlayer = document.getElementById("prettyPlayer");
+    const pompomPlay = document.getElementById("pompomPlay");
+    const pompomPlayIcon = document.getElementById("pompomPlayIcon");
+    const pompomProgress = document.getElementById("pompomProgress");
+    const pompomCurrentTime = document.getElementById("pompomCurrentTime");
+    const pompomDuration = document.getElementById("pompomDuration");
+    const pompomVolume = document.getElementById("pompomVolume");
+
+    pompomAudio.volume = Number(pompomVolume.value);
+    pompomVolume.style.background = "linear-gradient(90deg, #b88a3d 0%, #b88a3d 80%, #ead9aa 80%, #ead9aa 100%)";
+    pompomVolume.addEventListener("input", () => {
+      pompomAudio.volume = Number(pompomVolume.value);
+      const volumePercent = Number(pompomVolume.value) * 100;
+      pompomVolume.style.background = `linear-gradient(90deg, #b88a3d 0%, #b88a3d ${volumePercent}%, #ead9aa ${volumePercent}%, #ead9aa 100%)`;
+    });
+
+    const formatMusicTime = (seconds) => {
+      if (!Number.isFinite(seconds)) return "0:00";
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${String(secs).padStart(2, "0")}`;
+    };
+
+    pompomPlay.addEventListener("click", async () => {
+      if (pompomAudio.paused) {
+        try { await pompomAudio.play(); }
+        catch (error) { alert("No se pudo reproducir la canción. Revisá que cancion.mp3 esté en la misma carpeta que este archivo."); }
+      } else {
+        pompomAudio.pause();
+      }
+    });
+
+    pompomAudio.addEventListener("play", () => {
+      prettyPlayer.classList.add("is-playing");
+      pompomPlayIcon.textContent = "Ⅱ";
+      pompomPlay.setAttribute("aria-label", "Pausar canción");
+    });
+    pompomAudio.addEventListener("pause", () => {
+      prettyPlayer.classList.remove("is-playing");
+      pompomPlayIcon.textContent = "▶";
+      pompomPlay.setAttribute("aria-label", "Reproducir canción");
+    });
+    pompomAudio.addEventListener("loadedmetadata", () => {
+      pompomDuration.textContent = formatMusicTime(pompomAudio.duration);
+    });
+    pompomAudio.addEventListener("timeupdate", () => {
+      pompomCurrentTime.textContent = formatMusicTime(pompomAudio.currentTime);
+      if (Number.isFinite(pompomAudio.duration) && pompomAudio.duration > 0) {
+        const progress = (pompomAudio.currentTime / pompomAudio.duration) * 100;
+        pompomProgress.value = progress;
+        pompomProgress.style.setProperty("--progress", `${progress}%`);
+      }
+    });
+    pompomProgress.addEventListener("input", () => {
+      if (Number.isFinite(pompomAudio.duration) && pompomAudio.duration > 0) {
+        pompomAudio.currentTime = (Number(pompomProgress.value) / 100) * pompomAudio.duration;
+      }
+      pompomProgress.style.setProperty("--progress", `${pompomProgress.value}%`);
+    });
+    pompomAudio.addEventListener("ended", () => {
+      pompomProgress.value = 0;
+      pompomProgress.style.setProperty("--progress", "0%");
+      pompomAudio.currentTime = 0;
+    });
+
+    document.getElementById("startButton").addEventListener("click", () => {
+      welcomeScreen.style.display = "none";
+      detailScreen.classList.remove("visible");
+      nextScreen.classList.add("visible");
+});
+
+    const characterCards = Array.from(document.querySelectorAll(".character-card"));
+
+    // Al empezar, solo el primer personaje está disponible.
+    // Cada vez que se abre uno por primera vez, se desbloquea el siguiente.
+    characterCards.forEach((card, index) => {
+      const unlocked = index === 0;
+      card.disabled = !unlocked;
+      card.classList.toggle("is-locked", !unlocked);
+      card.classList.toggle("is-unlocked", unlocked);
+      card.setAttribute(
+        "aria-label",
+        unlocked
+          ? `Abrir ${card.querySelector("span").textContent}`
+          : `${card.querySelector("span").textContent}, bloqueado`
+      );
+    });
+
+    characterCards.forEach((card, index) => {
+      card.addEventListener("click", () => {
+        if (card.disabled) return;
+
+        // Desbloquea el siguiente personaje al abrir este por primera vez.
+        if (!card.dataset.opened) {
+          card.dataset.opened = "true";
+          const nextCard = characterCards[index + 1];
+          if (nextCard) {
+            nextCard.disabled = false;
+            nextCard.classList.remove("is-locked");
+            nextCard.classList.add("is-unlocked");
+            nextCard.setAttribute(
+              "aria-label",
+              `Abrir ${nextCard.querySelector("span").textContent}`
+            );
+          }
+        }
+
+        const personaje = personajes[card.dataset.character];
+        if (!personaje) return;
+
+        document.getElementById("detailTitle").textContent = personaje.nombre;
+        document.getElementById("detailImage").src = personaje.imagen;
+        document.getElementById("detailImage").alt = personaje.nombre;
+        document.getElementById("detailDescription").textContent = personaje.descripcion;
+        pompomGift.classList.toggle("visible", card.dataset.character === "pompompurin");
+        hellokittyGallery.classList.toggle("visible", card.dataset.character === "hellokitty");
+        cinnamorollStars.classList.toggle("visible", card.dataset.character === "cinnamoroll");
+        mymelodyLetter.classList.toggle("visible", card.dataset.character === "mymelody");
+nextScreen.classList.remove("visible");
+        detailScreen.classList.add("visible");
+      });
+    });
+
+    document.getElementById("backButton").addEventListener("click", () => {
+      nextScreen.classList.remove("visible");
+      welcomeScreen.style.display = "block";
+});
+
+    document.getElementById("detailBackButton").addEventListener("click", () => {
+      if (pompomAudio) pompomAudio.pause();
+      detailScreen.classList.remove("visible");
+      nextScreen.classList.add("visible");
+});
+  </script>
+</body>
+</html>
